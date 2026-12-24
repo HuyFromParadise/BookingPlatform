@@ -21,29 +21,29 @@ public class AuthController {
     @PostMapping("/register")
     public ApiResponse<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         AuthResponse response = authService.register(request);
-        return ApiResponse.success(HttpStatus.CREATED.toString(),"User registered successfully", response);
+        return ApiResponse.success(String.valueOf(HttpStatus.OK.value()),"User registered successfully", response);
     }
 
     @PostMapping("/login")
     public ApiResponse<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         AuthResponse response = authService.login(request);
-        return ApiResponse.success(HttpStatus.OK.toString(), "Login successful", response);
+        return ApiResponse.success(String.valueOf(HttpStatus.OK.value()), "Login successful", response);
     }
 
     @PostMapping("/refresh")
     public ApiResponse<AuthResponse> refresh(@Valid @RequestBody RefreshTokenRequest request) {
         AuthResponse response = authService.refreshToken(request);
-        return ApiResponse.success(HttpStatus.OK.toString(),"Token refreshed", response);
+        return ApiResponse.success(String.valueOf(HttpStatus.OK.value()), "Token refreshed", response);
     }
 
     @PostMapping("/logout")
     public ApiResponse<Void> logout(@Valid @RequestBody RefreshTokenRequest request) {
         authService.logout(request);
-        return ApiResponse.success(HttpStatus.OK.toString(),"Logged out successfully", null);
+        return ApiResponse.success(String.valueOf(HttpStatus.OK.value()), "Logged out successfully", null);
     }
 
     @GetMapping("/me")
     public ApiResponse<AuthResponse.UserSummaryResponse> me(Authentication authentication) {
-        return ApiResponse.success(HttpStatus.OK.toString(),"Current user", authService.getCurrentUser(authentication));
+        return ApiResponse.success(String.valueOf(HttpStatus.OK.value()), "Current user", authService.getCurrentUser(authentication));
     }
 }
