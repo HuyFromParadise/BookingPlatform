@@ -1,0 +1,43 @@
+package com.platform.resource.service;
+
+import com.platform.common.exception.BusinessException;
+import com.platform.common.exception.ErrorCode;
+import com.platform.resource.dto.FacilityRequest;
+import com.platform.resource.dto.FacilityResponse;
+import com.platform.resource.entity.Facility;
+import com.platform.resource.mapper.ResourceMapper;
+import com.platform.resource.repository.FacilityRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@Service
+@RequiredArgsConstructor
+public class FacilityService {
+
+    private final FacilityRepository facilityRepository;
+    private final ResourceMapper resourceMapper;
+
+    @Transactional
+    public FacilityResponse create(FacilityRequest request) {
+        String normalized = request.name().trim();
+        if (facilityRepository.existsByNameIgnoreCase(normalized)) {
+            throw new BusinessException(ErrorCode.CONFLICT, "Facility already exists: " + normalized);
+        }
+        Facility facility = Facility.builder()
+                .name(normalized)
+                .description(request.description())
+                .build();
+        return resourceMapper.toFacilityResponse(facilityRepository.save(facility));
+    }
+
+    @Transactional(readOnly = true)
+    public List<FacilityResponse> listAll() {
+        return facilityRepository.findAll().stream()
+                .map(resourceMapper::toFacilityResponse)
+                .toList();
+    }
+}
