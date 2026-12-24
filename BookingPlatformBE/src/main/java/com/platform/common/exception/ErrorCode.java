@@ -8,6 +8,7 @@ public enum ErrorCode {
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "Validation failed"),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "Unauthorized access"),
     FORBIDDEN(HttpStatus.FORBIDDEN, "Forbidden access"),
+    CONFLICT(HttpStatus.CONFLICT, "Conflict"),
     DUPLICATE_RESOURCE(HttpStatus.CONFLICT, "Duplicate data"),
     BOOKING_TIME_CONFLICT(HttpStatus.CONFLICT, "Booking time conflicts with an existing reservation"),
     BUSINESS_RULE_VIOLATION(HttpStatus.UNPROCESSABLE_ENTITY, "Business rule violation"),
