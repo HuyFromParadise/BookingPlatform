@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 
 public enum ErrorCode {
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "Resource does not exist"),
+    BAD_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request"),
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Invalid request"),
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "Validation failed"),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "Unauthorized access"),
