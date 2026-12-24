@@ -26,11 +26,11 @@ public class ResourceCategoryService {
         if (categoryRepository.existsByNameIgnoreCase(normalized)) {
             throw new BusinessException(ErrorCode.CONFLICT, "Category already exists: " + normalized);
         }
-        ResourceCategory entity = ResourceCategory.builder()
+        ResourceCategory category = ResourceCategory.builder()
                 .name(normalized)
                 .description(request.description())
                 .build();
-        return resourceMapper.toCategoryResponse(categoryRepository.save(entity));
+        return resourceMapper.toCategoryResponse(categoryRepository.save(category));
     }
 
     @Transactional(readOnly = true)

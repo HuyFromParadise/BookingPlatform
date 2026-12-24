@@ -15,6 +15,6 @@ public record CreateResourceRequest(
         @NotNull @Min(1) Integer capacity,
         @NotNull @DecimalMin("0.00") BigDecimal pricePerHour,
         Boolean approvalRequired,
-        Set<Long> facilityIds,
+        Set<UUID> facilityIds,
         List<ResourceImageRequest> images
 ) {}

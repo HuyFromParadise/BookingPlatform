@@ -3,6 +3,7 @@ package com.platform.resource.mapper;
 import com.platform.resource.dto.*;
 import com.platform.resource.entity.*;
 import org.mapstruct.*;
+import org.springframework.stereotype.Component;
 
 import java.util.Collections;
 import java.util.Set;

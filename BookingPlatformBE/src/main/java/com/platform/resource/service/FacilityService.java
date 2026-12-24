@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+@Service
 @RequiredArgsConstructor
 public class FacilityService {
 
@@ -26,11 +27,11 @@ public class FacilityService {
         if (facilityRepository.existsByNameIgnoreCase(normalized)) {
             throw new BusinessException(ErrorCode.CONFLICT, "Facility already exists: " + normalized);
         }
-        Facility entity = Facility.builder()
+        Facility facility = Facility.builder()
                 .name(normalized)
                 .description(request.description())
                 .build();
-        return resourceMapper.toFacilityResponse(facilityRepository.save(entity));
+        return resourceMapper.toFacilityResponse(facilityRepository.save(facility));
     }
 
     @Transactional(readOnly = true)

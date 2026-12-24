@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.io.Serializable;
+import java.util.UUID;
 
 @Entity
 @Table(name = "resource_facilities")
@@ -35,9 +36,9 @@ public class ResourceFacility {
     @EqualsAndHashCode
     public static class ResourceFacilityId implements Serializable {
         @Column(name = "resource_id")
-        private Long resourceId;
+        private UUID resourceId;
 
         @Column(name = "facility_id")
-        private Long facilityId;
+        private UUID facilityId;
     }
 }
