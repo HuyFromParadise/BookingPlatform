@@ -1,0 +1,12 @@
+package com.platform.common.enums;
+
+public enum UnavailabilityReason {
+    RESOURCE_NOT_FOUND,
+    RESOURCE_INACTIVE,
+    OUTSIDE_OPERATING_HOURS,
+    INVALID_DURATION,
+    MAINTENANCE_CONFLICT,
+    BLOCKED_PERIOD_CONFLICT,
+    BOOKING_CONFLICT,
+    HOLD_CONFLICT
+}
