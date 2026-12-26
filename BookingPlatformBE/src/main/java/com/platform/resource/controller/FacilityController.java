@@ -7,11 +7,11 @@ import com.platform.resource.service.FacilityService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -28,7 +28,8 @@ public class FacilityController {
     }
 
     @PostMapping("/api/manager/facilities")
-    @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<FacilityResponse> create(@Valid @RequestBody FacilityRequest request) {
         return ApiResponse.success(HttpStatus.CREATED.toString(), "Facility created", facilityService.create(request));
     }

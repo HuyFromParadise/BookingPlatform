@@ -14,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@Service
 @RequiredArgsConstructor
 public class FacilityService {
 
@@ -25,7 +24,7 @@ public class FacilityService {
     public FacilityResponse create(FacilityRequest request) {
         String normalized = request.name().trim();
         if (facilityRepository.existsByNameIgnoreCase(normalized)) {
-            throw new BusinessException(ErrorCode.CONFLICT, "Facility already exists: " + normalized);
+            throw new BusinessException(ErrorCode.DUPLICATE_RESOURCE, "Facility already exists: " + normalized);
         }
         Facility facility = Facility.builder()
                 .name(normalized)

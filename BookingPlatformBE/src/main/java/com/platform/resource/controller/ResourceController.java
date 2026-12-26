@@ -1,6 +1,8 @@
 package com.platform.resource.controller;
 
 import com.platform.common.enums.ResourceStatus;
+import com.platform.common.exception.BusinessException;
+import com.platform.common.exception.ErrorCode;
 import com.platform.common.response.ApiResponse;
 import com.platform.resource.dto.*;
 import com.platform.resource.service.ResourceService;
@@ -25,24 +27,34 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ResourceController {
 
+    private static final int MAX_PAGE_SIZE = 100;
+
     private final ResourceService resourceService;
 
     @GetMapping("/api/resources")
     public ApiResponse<Page<ResourceResponse>> search(
             @RequestParam(required = false) UUID locationId,
             @RequestParam(required = false) UUID categoryId,
+            @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Integer minCapacity,
             @RequestParam(required = false) BigDecimal minPrice,
             @RequestParam(required = false) BigDecimal maxPrice,
             @RequestParam(required = false) Set<UUID> facilityIds,
+            @RequestParam(required = false) Boolean approvalRequired,
             @RequestParam(required = false) ResourceStatus status,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant startTime,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant endTime,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
+        if (page < 0) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "page must be greater than or equal to 0");
+        }
+        if (size <= 0 || size > MAX_PAGE_SIZE) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "size must be between 1 and " + MAX_PAGE_SIZE);
+        }
         ResourceSearchCriteria criteria = new ResourceSearchCriteria(
-                locationId, categoryId, minCapacity, minPrice, maxPrice, facilityIds, status, startTime, endTime
+                locationId, categoryId, keyword, minCapacity, minPrice, maxPrice, facilityIds, approvalRequired, status, startTime, endTime
         );
         Pageable pageable = PageRequest.of(page, size, Sort.by("id").ascending());
         return ApiResponse.success(HttpStatus.OK.toString(), "Resources fetched", resourceService.search(criteria, pageable));
@@ -54,6 +66,7 @@ public class ResourceController {
     }
 
     @PostMapping("/api/manager/resources")
+    @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
     public ApiResponse<ResourceResponse> create(
             @Valid @RequestBody CreateResourceRequest request,
@@ -62,7 +75,7 @@ public class ResourceController {
         return ApiResponse.success(HttpStatus.CREATED.toString(), "Resource created", resourceService.create(request, authentication));
     }
 
-    @PutMapping("/api/manager/resources/{id}")
+    @RequestMapping(value = "/api/manager/resources/{id}", method = {RequestMethod.PUT, RequestMethod.PATCH})
     @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
     public ApiResponse<ResourceResponse> update(
             @PathVariable UUID id,

@@ -39,7 +39,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7).trim();
         String username;
         try {
-            username = jwtService.extractUsername(authHeader);
+            username = jwtService.extractUsername(token);
         } catch (Exception e) {
             filterChain.doFilter(request, response);
             return;
