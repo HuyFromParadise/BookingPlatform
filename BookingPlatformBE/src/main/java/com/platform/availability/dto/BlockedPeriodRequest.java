@@ -1,12 +1,10 @@
 package com.platform.availability.dto;
 
-import java.time.DayOfWeek;
-import java.time.LocalTime;
+import java.time.Instant;
 
 public record BlockedPeriodRequest(
-        DayOfWeek dayOfWeek,
-        LocalTime openTime,
-        LocalTime closeTime,
-        Boolean isClosed
+        Instant startTime,
+        Instant endTime,
+        String reason
 ) {
 }

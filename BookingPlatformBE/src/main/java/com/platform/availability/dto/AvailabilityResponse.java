@@ -4,9 +4,10 @@ import com.platform.common.enums.UnavailabilityReason;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 public record AvailabilityResponse(
-        Long resourceId,
+        UUID resourceId,
         LocalDate date,
         boolean available,
         UnavailabilityReason reason,

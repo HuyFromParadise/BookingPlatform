@@ -32,7 +32,7 @@ public interface ResourceBlockedPeriodRepository extends JpaRepository<ResourceB
         AND b.startTime < :endTime
         AND b.endTime > :startTime
         """)
-    Set<Long> findResourceIdsWithOverlaps(
+    Set<UUID> findResourceIdsWithOverlaps(
             @Param("resourceIds")Collection<UUID> resourceIds,
             @Param("startTime") Instant startTime,
             @Param("endTime") Instant endTime
