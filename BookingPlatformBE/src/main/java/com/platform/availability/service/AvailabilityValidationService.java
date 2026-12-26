@@ -4,6 +4,7 @@ import com.platform.availability.entity.ResourceOperatingHour;
 import com.platform.availability.repository.ResourceBlockedPeriodRepository;
 import com.platform.availability.repository.ResourceMaintenanceRepository;
 import com.platform.availability.repository.ResourceOperatingHourRepository;
+import com.platform.common.enums.LocationStatus;
 import com.platform.common.enums.ResourceStatus;
 import com.platform.common.enums.UnavailabilityReason;
 import com.platform.resource.entity.Resource;
@@ -49,17 +50,21 @@ public class AvailabilityValidationService {
             Instant requestStart,
             Instant requestEnd
     ){
-        if(resource.getStatus() != ResourceStatus.ACTIVE){
+        if (resource.getLocation() == null || resource.getLocation().getStatus() != LocationStatus.ACTIVE
+                || resource.getStatus() != ResourceStatus.ACTIVE) {
             return IntervalCheckResult.fail(UnavailabilityReason.RESOURCE_INACTIVE);
         }
 
-        if(requestStart == null || requestEnd == null || !requestStart.isBefore(requestEnd)){
+        if (requestStart == null || requestEnd == null || !requestStart.isBefore(requestEnd)) {
             return IntervalCheckResult.fail(UnavailabilityReason.INVALID_DURATION);
         }
 
         long minutes = Duration.between(requestStart, requestEnd).toMinutes();
-
-        if(minutes < 30){
+        int minMinutes = resource.getMinBookingMinutes() != null ? resource.getMinBookingMinutes() : 30;
+        if (minutes < minMinutes) {
+            return IntervalCheckResult.fail(UnavailabilityReason.INVALID_DURATION);
+        }
+        if (resource.getMaxBookingMinutes() != null && minutes > resource.getMaxBookingMinutes()) {
             return IntervalCheckResult.fail(UnavailabilityReason.INVALID_DURATION);
         }
 

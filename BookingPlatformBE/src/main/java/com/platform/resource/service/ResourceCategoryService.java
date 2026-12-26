@@ -24,7 +24,7 @@ public class ResourceCategoryService {
     public CategoryResponse create(CategoryRequest request) {
         String normalized = request.name().trim();
         if (categoryRepository.existsByNameIgnoreCase(normalized)) {
-            throw new BusinessException(ErrorCode.CONFLICT, "Category already exists: " + normalized);
+            throw new BusinessException(ErrorCode.DUPLICATE_RESOURCE, "Category already exists: " + normalized);
         }
         ResourceCategory category = ResourceCategory.builder()
                 .name(normalized)

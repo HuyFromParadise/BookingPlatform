@@ -44,6 +44,17 @@ public class Resource {
     @Column(name = "price_per_hour", nullable = false, precision = 12, scale = 2)
     private BigDecimal pricePerHour;
 
+    @Column(nullable = false, length = 3)
+    @Builder.Default
+    private String currency = "USD";
+
+    @Column(name = "min_booking_minutes", nullable = false)
+    @Builder.Default
+    private Integer minBookingMinutes = 30;
+
+    @Column(name = "max_booking_minutes")
+    private Integer maxBookingMinutes;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 32)
     @Builder.Default
@@ -51,7 +62,7 @@ public class Resource {
 
     @Column(name = "approval_required", nullable = false)
     @Builder.Default
-    private Boolean approvalRequired = FALSE;
+    private Boolean approvalRequired = Boolean.FALSE;
 
     @OneToMany(mappedBy = "resource", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("displayOrder ASC, id ASC")
@@ -69,6 +80,4 @@ public class Resource {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
-
-    private static final Boolean FALSE = Boolean.FALSE;
 }

@@ -1,5 +1,6 @@
 package com.platform.resource.dto;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
@@ -14,7 +15,10 @@ public record CreateResourceRequest(
         @Size(max = 4000) String description,
         @NotNull @Min(1) Integer capacity,
         @NotNull @DecimalMin("0.00") BigDecimal pricePerHour,
+        @Pattern(regexp = "^[A-Z]{3}$", message = "Currency must be a 3-letter ISO code") String currency,
+        @Min(1) Integer minBookingMinutes,
+        @Min(1) Integer maxBookingMinutes,
         Boolean approvalRequired,
         Set<UUID> facilityIds,
-        List<ResourceImageRequest> images
+        @Valid List<ResourceImageRequest> images
 ) {}
