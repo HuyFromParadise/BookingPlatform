@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +32,26 @@ public class ResourceCategoryService {
                 .description(request.description())
                 .build();
         return resourceMapper.toCategoryResponse(categoryRepository.save(category));
+    }
+
+    @Transactional
+    public CategoryResponse update(UUID id, CategoryRequest request) {
+        ResourceCategory category = categoryRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Category not found: " + id));
+        String normalized = request.name().trim();
+        if (categoryRepository.existsByNameIgnoreCase(normalized)) {
+            throw new BusinessException(ErrorCode.DUPLICATE_RESOURCE, "Category already exists: " + normalized);
+        }
+        category.setName(normalized);
+        category.setDescription(request.description());
+        return resourceMapper.toCategoryResponse(categoryRepository.save(category));
+    }
+
+    @Transactional
+    public CategoryResponse getById(UUID id) {
+        ResourceCategory category = categoryRepository.findById(id).orElseThrow(
+                () -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Category not found: " + id));
+        return resourceMapper.toCategoryResponse(category);
     }
 
     @Transactional(readOnly = true)

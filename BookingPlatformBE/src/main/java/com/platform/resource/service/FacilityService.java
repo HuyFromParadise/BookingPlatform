@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +32,33 @@ public class FacilityService {
                 .description(request.description())
                 .build();
         return resourceMapper.toFacilityResponse(facilityRepository.save(facility));
+    }
+
+    @Transactional
+    public FacilityResponse update(UUID id, FacilityRequest request) {
+        Facility facility = facilityRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Facility not found: " + id));
+        String normalized = request.name().trim();
+        if (facilityRepository.existsByNameIgnoreCase(normalized)) {
+            throw new BusinessException(ErrorCode.DUPLICATE_RESOURCE, "Facility already exists: " + normalized);
+        }
+        facility.setName(normalized);
+        facility.setDescription(request.description());
+        return resourceMapper.toFacilityResponse(facilityRepository.save(facility));
+    }
+
+    @Transactional(readOnly = true)
+    public FacilityResponse getById(UUID id) {
+        Facility facility = facilityRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Facility not found: " + id));
+        return resourceMapper.toFacilityResponse(facility);
+    }
+
+    @Transactional
+    public void delete(UUID id) {
+        Facility facility = facilityRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "Facility not found: " + id));
+        facilityRepository.delete(facility);
     }
 
     @Transactional(readOnly = true)
